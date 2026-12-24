@@ -30,7 +30,7 @@ $palette: (
 
 // Función para obtener color con alpha
 @function color-get($name, $alpha: 1) {
-  $c: map-get($palette, $name);
+  $c: map.get($palette, $name);
   @if $c == null {
     @error "Color `#{$name}` no existe en $palette";
   }
@@ -39,8 +39,8 @@ $palette: (
 
 // Mixins reutilizables
 @mixin card($pad: $space) {
-  background: map-get($palette, surface);
-  border: 1px solid map-get($palette, border);
+  background: map.get($palette, surface);
+  border: 1px solid map.get($palette, border);
   border-radius: $radius;
   padding: $pad;
   box-shadow: 0 1px 2px rgba(0,0,0,.04);
@@ -68,21 +68,21 @@ $font-scale: (
 );
 
 // Reglas base
-:root { --brand: #{map-get($palette, primary)}; }
+:root { --brand: #{map.get($palette, primary)}; }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   font-family: $font-base;
   line-height: 1.5;
-  color: map-get($palette, text);
-  background: map-get($palette, bg);
+  color: map.get($palette, text);
+  background: map.get($palette, bg);
 }
 
 .container { max-width: 1100px; margin-inline: auto; padding: 1rem; }
 
 .header {
-  background: map-get($palette, surface);
-  border-bottom: 1px solid map-get($palette, border);
+  background: map.get($palette, surface);
+  border-bottom: 1px solid map.get($palette, border);
 
   .topbar {
     @extend .container;
@@ -104,7 +104,7 @@ body {
       background: color-get(primary, .08);
       border: 1px solid color-get(primary, .2);
 
-      &:hover { background: map-get($palette, secondary); }
+      &:hover { background: map.get($palette, secondary); }
       &.is-active { background: color-get(secondary, .16); }
     }
   }
@@ -112,15 +112,15 @@ body {
 
 .hero {
   background: color-get(primary, .06);
-  border-bottom: 1px solid map-get($palette, border);
+  border-bottom: 1px solid map.get($palette, border);
 
   .wrap {
     @extend .container;
     padding-block: 2rem;
   }
 
-  h1 { margin: 0 0 .25rem; font-size: map-get($font-scale, 5); }
-  p { margin: .25rem 0 0; color: map-get($palette, muted); }
+  h1 { margin: 0 0 .25rem; font-size: map.get($font-scale, 5); }
+  p { margin: .25rem 0 0; color: map.get($palette, muted); }
 }
 
 .grid {
@@ -132,8 +132,8 @@ body {
 .card {
   @extend %card;
 
-  &__title { margin: 0 0 .25rem; font-size: map-get($font-scale, 4); }
-  &__meta { color: map-get($palette, muted); font-size: map-get($font-scale, 1); }
+  &__title { margin: 0 0 .25rem; font-size: map.get($font-scale, 4); }
+  &__meta { color: map.get($palette, muted); font-size: map.get($font-scale, 1); }
 
   &:hover {
     border-color: color-get(primary, .35);
@@ -143,9 +143,9 @@ body {
 
 // Generación de variantes de botón desde un mapa (@each)
 $buttons: (
-  primary: (bg: map-get($palette, primary), color: #fff),
-  secondary: (bg: map-get($palette, secondary), color: #fff),
-  ghost: (bg: transparent, color: map-get($palette, text), border: map-get($palette, border))
+  primary: (bg: map.get($palette, primary), color: #fff),
+  secondary: (bg: map.get($palette, secondary), color: #fff),
+  ghost: (bg: transparent, color: map.get($palette, text), border: map.get($palette, border))
 );
 
 
@@ -163,9 +163,9 @@ $buttons: (
 
   @each $name, $cfg in $buttons {
     &--#{$name} {
-      $bg: map-get($cfg, bg);
-      $fg: map-get($cfg, color);
-      $bd: if(map-has-key($cfg, border), map-get($cfg, border), color.scale($bg, $lightness: -10%));
+      $bg: map.get($cfg, bg);
+      $fg: map.get($cfg, color);
+      $bd: if(map-has-key($cfg, border), map.get($cfg, border), color.scale($bg, $lightness: -10%));
 
       background: $bg;
       color: $fg;
@@ -186,7 +186,7 @@ $buttons: (
 .footer {
   margin-top: 2rem;
   padding: 1rem;
-  color: map-get($palette, muted);
+  color: map.get($palette, muted);
   text-align: center;
 }
 
